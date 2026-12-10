@@ -1310,6 +1310,15 @@ export default function BarcodeScannerModal() {
                     >
                       <Printer size={16} /> Imprimir Etiqueta para este Código
                     </button>
+                    <a
+                      href={`https://www.google.com/search?q=${encodeURIComponent(webNotFound.ean)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}
+                    >
+                      <ExternalLink size={16} /> Pesquisar no Google
+                    </a>
                   </div>
                 </div>
               )}
