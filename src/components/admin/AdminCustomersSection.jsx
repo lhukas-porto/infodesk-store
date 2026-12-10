@@ -44,8 +44,9 @@ export default function AdminCustomersSection() {
     loadAdminCustomers?.()
   }, [loadAdminCustomers])
 
-  // Papel do administrador atual (RBAC)
-  const currentRole = adminSession?.user?.role || adminRole || 'super_admin'
+  // Papel do administrador atual (RBAC — normaliza 'Super Admin' -> 'super_admin')
+  const rawRole = adminSession?.user?.role || adminRole || 'super_admin'
+  const currentRole = String(rawRole).trim().toLowerCase().replace(/\s+/g, '_')
 
   // Permissões por papel
   const canExport = currentRole === 'super_admin' || currentRole === 'company_admin'

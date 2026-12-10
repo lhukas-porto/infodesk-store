@@ -641,8 +641,21 @@ export function StoreProvider({ children }) {
 
   // Carrega lista de clientes sob demanda apenas para uso administrativo autorizado
   const loadAdminCustomers = useCallback(async () => {
-    if (!isSupabaseConfigured) return
     try {
+      const token = adminSession?.token
+      if (token) {
+        const res = await fetch('/api/admin/customers', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        })
+        if (res.ok) {
+          const data = await res.json()
+          if (data.success && Array.isArray(data.customers)) {
+            setCustomers(data.customers)
+            return
+          }
+        }
+      }
+      if (!isSupabaseConfigured) return
       const dbCustomers = await fetchCustomersFromDb()
       if (dbCustomers !== null) {
         setCustomers(dbCustomers)
@@ -650,7 +663,7 @@ export function StoreProvider({ children }) {
     } catch (err) {
       console.warn('Erro ao carregar base de clientes admin:', err)
     }
-  }, [])
+  }, [adminSession])
 
   // Carrega lista de pedidos sob demanda direto do Supabase para o painel administrativo
   const loadAdminOrders = useCallback(async () => {

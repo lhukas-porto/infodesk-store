@@ -103,7 +103,7 @@ export default function AdminDashboard() {
     showAdminDashboard, setShowAdminDashboard,
     products, orders, customers = [], logoutAdmin,
     addProduct, updateProduct, deleteProduct,
-    updateOrderStatus, deleteOrder, loadAdminOrders, showScanner, setShowScanner, showToast,
+    updateOrderStatus, deleteOrder, loadAdminOrders, loadAdminCustomers, showScanner, setShowScanner, showToast,
     adminSession, adminConfig, changeAdminPassword,
     globalTaxRate, updateGlobalTaxRate,
     openTrackingModal,
@@ -254,6 +254,9 @@ export default function AdminDashboard() {
     if (!showAdminDashboard) return
     if (loadAdminOrders) {
       loadAdminOrders()
+    }
+    if (loadAdminCustomers) {
+      loadAdminCustomers()
     }
 
     if (!isSupabaseConfigured || !supabase) return
@@ -673,7 +676,10 @@ export default function AdminDashboard() {
     try {
       const res = await fetch('/api/shipping/config', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(adminSession?.token ? { 'Authorization': `Bearer ${adminSession.token}` } : {})
+        },
         body: JSON.stringify(correiosForm)
       })
       const data = await res.json()

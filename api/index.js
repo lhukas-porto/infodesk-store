@@ -49,6 +49,9 @@ async function getHandler(path) {
   if (path.startsWith('/api/admin/auth')) {
     return (await import('../lib/api/admin/auth.js')).default
   }
+  if (path.startsWith('/api/admin/customers')) {
+    return (await import('../lib/api/admin/customers.js')).default
+  }
   if (path.startsWith('/api/auth/')) {
     return (await import('../lib/api/auth/password-reset.js')).default
   }
